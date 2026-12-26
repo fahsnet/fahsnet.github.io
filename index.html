@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب سرعة الانترنت — قياس سرعة الإنترنت والإحصائيات مجاناً | سرعة نت</title>
+  <meta name="description" content="أفضل موقع عربي لحساب وقياس سرعة الإنترنت مجاناً: احسب سرعة التحميل (Download) والرفع (Upload) والبينغ (Ping) والتذبذب (Jitter) مع رسوم بيانية وإحصائيات محفوظة وسجل كامل للنتائج." />
+  <meta name="keywords" content="حساب سرعة الانترنت, قياس سرعة الإنترنت, فحص سرعة النت, اختبار سرعة الإنترنت, قياس التحميل والرفع, قياس البينغ, speed test arabic, حساب صبيب الإنترنت المغرب" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="canonical" href="https://bn9636220-wq.github.io/internet-speed-test/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_MA" />
+  <meta property="og:site_name" content="سرعة نت" />
+  <meta property="og:title" content="حساب سرعة الانترنت — قياس سرعة الإنترنت والإحصائيات مجاناً" />
+  <meta property="og:description" content="احسب سرعة التحميل والرفع والبينغ والتذبذب مباشرة في المتصفح مع رسوم بيانية وإحصائيات وتصدير السجل." />
+  <meta property="og:url" content="https://bn9636220-wq.github.io/internet-speed-test/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="حساب سرعة الانترنت — قياس سرعة الإنترنت مجاناً" />
+  <meta name="twitter:description" content="اختبر سرعة اتصالك بالإنترنت (Download / Upload / Ping / Jitter) مع إحصائيات كاملة في المتصفح." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "سرعة نت — حساب سرعة الانترنت",
+        "url": "https://bn9636220-wq.github.io/internet-speed-test/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ar",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MAD" },
+        "description": "موقع عربي مجاني لحساب وقياس سرعة الإنترنت (التحميل، الرفع، البينغ، والتذبذب) مع إحصائيات ورسوم بيانية وسجل محفوظ محلياً."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف يتم حساب سرعة الإنترنت بدقة؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يقوم الموقع بقياس زمن الاستجابة (Ping) عبر عدة طلبات متتالية، ثم يحمل ملفات اختبارية لحساب سرعة التحميل (Download) بالميغابت في الثانية (Mbps)، وبعدها يرسل بيانات اختبارية لحساب سرعة الرفع (Upload) دون تخزين أي معلومات شخصية."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما الفرق بين Mbps و MB/s؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "الوحدة Mbps هي ميغابت في الثانية وتستعملها شركات الإنترنت، بينما MB/s هي ميغابايت في الثانية وتظهر غالباً أثناء تحميل الملفات. كل 1 MB/s يساوي 8 Mbps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هي السرعة الجيدة للألعاب ومشاهدة فيديو 4K؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "لبث الفيديو بدقة 4K يوصى بسرعة تحميل 25 Mbps على الأقل. أما الألعاب أونلاين فتعتمد بشكل أساسي على بينغ (Ping) أقل من 50 ms وتذبذب (Jitter) منخفض."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-soft: #182338;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --primary-ink: #062133;
+      --upload: #10b981;
+      --ping: #f59e0b;
+      --jitter: #22d3ee;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-ink: #ffffff;
+      --upload: #059669;
+      --ping: #d97706;
+      --jitter: #0891b2;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #e11d48;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Tajawal", "Cairo", "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(14, 165, 233, 0.12), transparent 60%),
+        radial-gradient(700px 420px at 90% 5%, rgba(16, 185, 129, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .segmented button.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-soft); }
+
+    /* Banner */
+    .banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+    }
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .link-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .link-btn:hover { color: var(--text); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] { color: var(--text); }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 12px;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Gauge */
+    .gauge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .gauge-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .gauge-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-wrap canvas { width: 100%; height: 100%; display: block; }
+    .gauge-readout {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 18px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .gauge-num {
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .gauge-unit {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .gauge-sub {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-wrap { position: relative; display: inline-flex; }
+    .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      animation: pulseRing 1.7s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); opacity: 0.8; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+    .btn {
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border-radius: 999px;
+      padding: 12px 30px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--border-strong); }
+    .btn-danger { color: var(--danger); }
+
+    .steps {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .steps .active { color: var(--text); font-weight: 700; }
+    .track {
+      height: 4px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      transition: width 0.18s ease;
+    }
+
+    /* Right column */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      padding: 16px;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .kpi-unit { font-size: 0.75rem; color: var(--muted); }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 5px; }
+
+    .live-chart-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 195px;
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .canvas-box {
+      position: relative;
+      flex: 1;
+      min-height: 140px;
+      width: 100%;
+    }
+    .canvas-box canvas { width: 100%; height: 100%; display: block; }
+
+    /* Suitability */
+    .suit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px) { .suit-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .suit-grid { grid-template-columns: 1fr; } }
+    .suit-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .suit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .suit-desc {
+      margin: 4px 0 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .dist-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .dist-row { font-size: 0.8rem; }
+    .dist-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .dist-bar { height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .dist-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: right; }
+    thead th {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(148, 163, 184, 0.05); }
+
+    .history-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .history-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    details.card { padding: 14px 18px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) { .settings-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--primary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state h3 { margin: 0; font-size: 1rem; }
+    .empty-state p { margin: 0; font-size: 0.82rem; color: var(--muted); max-width: 440px; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .section-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    /* SEO Guide & FAQ */
+    .seo-section { display: flex; flex-direction: column; gap: 16px; }
+    .seo-section h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .seo-section h3 { margin: 0 0 6px; font-size: 0.94rem; font-weight: 700; color: var(--text); }
+    .seo-section p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.75; }
+    .seo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .seo-grid { grid-template-columns: 1fr; } }
+    .seo-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .faq-item p { margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 14l4-4" />
+            <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+          </svg>
+        </div>
+        <div>
+          <h1>حساب سرعة الانترنت — سرعة نت</h1>
+          <p>قياس مباشر لسرعة التحميل والرفع والبينغ مع إحصائيات ورسوم بيانية مجاناً</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="وضع القياس">
+          <button id="mode-live-btn" type="button">قياس حقيقي</button>
+          <button id="mode-sim-btn" type="button">محاكاة</button>
+        </div>
+        <div class="segmented" role="group" aria-label="وحدة القياس">
+          <button id="unit-mbps-btn" type="button" class="mono">Mbps</button>
+          <button id="unit-mbs-btn" type="button" class="mono">MB/s</button>
+        </div>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+          <span id="theme-icon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="banner hidden">
+      <div class="banner-left">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text"></span>
+      </div>
+      <button id="banner-close" type="button" class="link-btn">إخفاء</button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="أقسام الموقع">
+      <button id="tab-test" class="tab-btn" role="tab" aria-selected="true" type="button">القياس المباشر</button>
+      <button id="tab-stats" class="tab-btn" role="tab" aria-selected="false" type="button">الإحصائيات والرسوم</button>
+      <button id="tab-history" class="tab-btn" role="tab" aria-selected="false" type="button">السجل (<span id="history-count" class="tabular">0</span>)</button>
+    </nav>
+
+    <!-- TEST PANEL -->
+    <main id="panel-test" class="section-stack" role="tabpanel">
+      <div class="main-grid">
+        <section class="card gauge-card">
+          <div class="gauge-head">
+            <span id="phase-label" style="color:var(--muted);font-weight:700">جاهز لبدء القياس</span>
+            <span id="quality-badge" class="badge">بانتظار النتيجة</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <canvas id="gauge-canvas"></canvas>
+            <div class="gauge-readout">
+              <div id="gauge-value" class="gauge-num tabular">0.0</div>
+              <div id="gauge-unit" class="gauge-unit mono">Mbps</div>
+              <div id="gauge-sub" class="gauge-sub"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <div class="btn-wrap">
+              <span id="btn-pulse" class="pulse-ring hidden"></span>
+              <button id="start-btn" class="btn btn-primary" type="button">ابدأ القياس</button>
+            </div>
+            <button id="stop-btn" class="btn btn-secondary hidden" type="button">إيقاف</button>
+          </div>
+
+          <div class="steps">
+            <div id="step-ping">
+              <div>1. البينغ</div>
+              <div class="track"><div id="bar-ping" class="fill"></div></div>
+            </div>
+            <div id="step-down">
+              <div>2. التحميل</div>
+              <div class="track"><div id="bar-down" class="fill"></div></div>
+            </div>
+            <div id="step-up">
+              <div>3. الرفع</div>
+              <div class="track"><div id="bar-up" class="fill"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="side-col">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top"><span>التحميل</span><span class="dot" style="background:var(--primary)"></span></div>
+              <div class="kpi-val-row"><span id="kpi-down" class="kpi-val tabular">—</span><span class="kpi-unit mono unit-label">Mbps</span></div>
+              <div id="kpi-down-max" class="kpi-sub">أقصى سرعة: —</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span>الرفع</span><span class="dot" style="background:var(--upload)"></span></div>
+              <div class="kpi-val-row"><span id="kpi-up" class="kpi-val tabular">—</span><span class="kpi-unit mono unit-label">Mbps</span></div>
+              <div id="kpi-up-max" class="kpi-sub">أقصى سرعة: —</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span>البينغ (Ping)</span><span class="dot" style="background:var(--ping)"></span></div>
+              <div class="kpi-val-row"><span id="kpi-ping" class="kpi-val tabular">—</span><span class="kpi-unit mono">ms</span></div>
+              <div class="kpi-sub">زمن الاستجابة</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span>التذبذب (Jitter)</span><span class="dot" style="background:var(--jitter)"></span></div>
+              <div class="kpi-val-row"><span id="kpi-jitter" class="kpi-val tabular">—</span><span class="kpi-unit mono">ms</span></div>
+              <div class="kpi-sub">استقرار الاتصال</div>
+            </div>
+          </div>
+
+          <section class="card live-chart-card">
+            <div class="chart-head">
+              <span>الرسم المباشر للسرعة</span>
+              <div class="legend">
+                <span><i class="dot" style="background:var(--primary)"></i>تحميل</span>
+                <span><i class="dot" style="background:var(--upload)"></i>رفع</span>
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="live-canvas"></canvas>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="chart-head">
+          <span>شنو تقدر دير بهاد السرعة؟</span>
+          <span id="suit-hint" style="font-size:0.76rem;color:var(--muted);font-weight:500">شغّل القياس باش تشوف التقييم</span>
+        </div>
+        <div class="suit-grid">
+          <div class="suit-item">
+            <div class="suit-top"><span>بث الفيديو 4K</span><span id="suit-stream" style="color:var(--muted)">—</span></div>
+            <p class="suit-desc">يحتاج على الأقل 25 Mbps</p>
+          </div>
+          <div class="suit-item">
+            <div class="suit-top"><span>الألعاب أونلاين</span><span id="suit-game" style="color:var(--muted)">—</span></div>
+            <p class="suit-desc">بينغ أقل من 50 ms وتذبذب منخفض</p>
+          </div>
+          <div class="suit-item">
+            <div class="suit-top"><span>مكالمات الفيديو HD</span><span id="suit-call" style="color:var(--muted)">—</span></div>
+            <p class="suit-desc">يحتاج رفع 5 Mbps وتحميل 10 Mbps</p>
+          </div>
+          <div class="suit-item">
+            <div class="suit-top"><span>تحميل ملف 1 GB</span><span id="suit-file" style="color:var(--muted)">—</span></div>
+            <p class="suit-desc">المدة التقديرية للتحميل</p>
+          </div>
+        </div>
+      </section>
+
+      <details class="card">
+        <summary>إعدادات خادم القياس (اختياري)</summary>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="down-url">رابط قياس التحميل</label>
+            <input id="down-url" class="mono" type="url" value="https://speed.cloudflare.com/__down?bytes=" />
+          </div>
+          <div class="field">
+            <label for="up-url">رابط قياس الرفع</label>
+            <input id="up-url" class="mono" type="url" value="https://speed.cloudflare.com/__up" />
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <!-- STATS PANEL -->
+    <section id="panel-stats" class="section-stack hidden" role="tabpanel">
+      <div id="stats-empty" class="card empty-state">
+        <h3>مازال ما كاين حتى قياس فالسجل</h3>
+        <p>شغّل أول قياس باش تشوف المتوسطات وأقصى سرعة والمنحنى الزمني ديال الإنترنت ديالك — أو عمّر بيانات تجريبية باش تجرب الإحصائيات.</p>
+        <div class="actions" style="margin-top:6px">
+          <button id="stats-start-btn" class="btn btn-primary" style="padding:10px 22px;font-size:0.82rem" type="button">ابدأ أول قياس</button>
+          <button id="load-sample-btn" class="btn btn-secondary" type="button">بيانات تجريبية</button>
+        </div>
+      </div>
+
+      <div id="stats-content" class="section-stack hidden">
+        <div class="stats-grid">
+          <div class="card kpi-card">
+            <div class="kpi-top"><span>معدل التحميل</span></div>
+            <div class="kpi-val-row"><span id="stat-avg-down" class="kpi-val tabular">—</span><span class="kpi-unit mono unit-label">Mbps</span></div>
+            <div id="stat-range-down" class="kpi-sub">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span>معدل الرفع</span></div>
+            <div class="kpi-val-row"><span id="stat-avg-up" class="kpi-val tabular">—</span><span class="kpi-unit mono unit-label">Mbps</span></div>
+            <div id="stat-range-up" class="kpi-sub">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span>معدل البينغ</span></div>
+            <div class="kpi-val-row"><span id="stat-avg-ping" class="kpi-val tabular">—</span><span class="kpi-unit mono">ms</span></div>
+            <div id="stat-range-ping" class="kpi-sub">—</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-top"><span>عدد القياسات</span></div>
+            <div class="kpi-val-row"><span id="stat-count" class="kpi-val tabular">0</span><span class="kpi-unit">اختبار</span></div>
+            <div id="stat-stability" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-head" style="margin-bottom:12px">
+            <span>تطور السرعة عبر القياسات</span>
+            <div class="legend">
+              <span><i class="dot" style="background:var(--primary)"></i>التحميل</span>
+              <span><i class="dot" style="background:var(--upload)"></i>الرفع</span>
+              <span><i class="dot" style="background:var(--ping)"></i>البينغ</span>
+            </div>
+          </div>
+          <div style="height:260px;position:relative">
+            <canvas id="history-canvas" style="width:100%;height:100%;display:block"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-head"><span>توزيع جودة الاتصال</span></div>
+          <div id="dist-list" class="dist-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY PANEL -->
+    <section id="panel-history" class="hidden" role="tabpanel">
+      <div class="history-top">
+        <span style="font-size:0.8rem;color:var(--muted)">النتائج محفوظة محلياً في متصفحك (localStorage)</span>
+        <div class="history-actions">
+          <button id="export-csv-btn" class="btn btn-secondary" type="button">تصدير CSV</button>
+          <button id="export-json-btn" class="btn btn-secondary" type="button">تصدير JSON</button>
+          <button id="clear-btn" class="btn btn-secondary btn-danger" type="button">مسح الكل</button>
+          <div id="confirm-box" class="hidden" style="display:flex;align-items:center;gap:6px;font-size:0.78rem">
+            <span style="color:var(--danger);font-weight:700">متأكد؟</span>
+            <button id="confirm-yes" class="btn btn-secondary" style="padding:5px 10px;background:var(--danger);color:#fff;border:0" type="button">نعم</button>
+            <button id="confirm-no" class="btn btn-secondary" style="padding:5px 10px" type="button">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ والوقت</th>
+                <th>التحميل</th>
+                <th>الرفع</th>
+                <th>البينغ</th>
+                <th>التذبذب</th>
+                <th>الوضع</th>
+                <th>التقييم</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+        <div id="history-empty" class="empty-state">
+          <p>لا توجد قياسات مسجلة بعد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO Guide & FAQ Section -->
+    <article class="card seo-section" aria-labelledby="guide-title">
+      <div>
+        <h2 id="guide-title">دليل حساب سرعة الانترنت وفهم النتائج</h2>
+        <p style="margin-top:6px">
+          يساعدك موقع <strong>سرعة نت</strong> على <strong>حساب سرعة الانترنت</strong> الحقيقية لديك بضغطة زر ومن دون تثبيت أي تطبيقات. يقوم الفحص بقياس أربعة مؤشرات أساسية تعطيك صورة واضحة عن جودة اتصالك سواء كنت تستعمل الألياف البصرية (Fibre) أو ADSL أو 4G/5G.
+        </p>
+      </div>
+
+      <div class="seo-grid">
+        <div class="seo-box">
+          <h3>سرعة التحميل (Download)</h3>
+          <p>هي سرعة استقبال البيانات من الإنترنت إلى جهازك، وتؤثر مباشرة على مشاهدة الفيديو، تحميل الملفات، وتصفح المواقع. تقاس بوحدة Mbps أو MB/s.</p>
+        </div>
+        <div class="seo-box">
+          <h3>سرعة الرفع (Upload)</h3>
+          <p>هي سرعة إرسال البيانات من جهازك إلى الإنترنت، وهي مهمة لمكالمات الفيديو، البث المباشر، ورفع الصور والفيديوهات إلى السحابة أو مواقع التواصل.</p>
+        </div>
+        <div class="seo-box">
+          <h3>زمن الاستجابة / البينغ (Ping)</h3>
+          <p>يعبر عن المدة الزمنية (بالملي ثانية ms) لوصول الإشارة إلى الخادم وعودتها. كلما كان أقل من 40 ms كانت الألعاب أونلاين والمكالمات أكثر سلاسة.</p>
+        </div>
+        <div class="seo-box">
+          <h3>التذبذب (Jitter)</h3>
+          <p>يقيس مدى ثبات واستقرار زمن الاستجابة أثناء الاتصال. انخفاض التذبذب يعني اتصالاً مستقراً بدون تقطعات مفاجئة في المكالمات أو الألعاب.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="margin-bottom:10px">أسئلة شائعة حول قياس سرعة الإنترنت</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>كيف أحصل على أدق نتيجة عند حساب سرعة الانترنت؟</summary>
+            <p>أغلق التحميلات الكبيرة والتطبيقات التي تستهلك الشبكة مؤقتاً، واقترب من جهاز الراوتر أو استخدم كابل Ethernet للحصول على قياس يعكس الصبيب الحقيقي لاشتراكك.</p>
+          </details>
+          <details class="faq-item">
+            <summary>ما الفرق بين وحدة Mbps و MB/s؟</summary>
+            <p>شركات الاتصالات تعرض السرعة بالميغابت في الثانية (Mbps)، بينما تظهر سرعة تحميل الملفات غالباً بالميغابايت (MB/s). للتحويل اقسم رقم Mbps على 8 (مثلاً: 80 Mbps ≈ 10 MB/s).</p>
+          </details>
+          <details class="faq-item">
+            <summary>هل يتم حفظ بياناتي أو نتائج القياس في خوادم خارجية؟</summary>
+            <p>لا. جميع نتائج القياس والإحصائيات تحفظ محلياً في متصفحك فقط عبر localStorage، ويمكنك تصديرها كملف CSV أو JSON أو مسحها في أي وقت.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <span>© 2026 سرعة نت — موقع مجاني لحساب سرعة الإنترنت والإحصائيات</span>
+      <span id="last-note">جاهز للاستعمال</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORE = "speednet_history_v1";
+      const PREFS = "speednet_prefs_v1";
+      const $ = (id) => document.getElementById(id);
+
+      let history = readJSON(STORE, []);
+      let prefs = { mode: "live", unit: "mbps", theme: "dark", ...readJSON(PREFS, {}) };
+      let isRunning = false;
+      let controller = null;
+      let phase = "idle";
+      let activeTab = "test";
+      let gaugeTarget = 0;
+      let gaugeVal = 0;
+      let rafId = null;
+      let liveSeries = { download: [], upload: [] };
+      let res = { download: null, upload: null, maxDown: 0, maxUp: 0, ping: null, jitter: null };
+
+      function readJSON(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function writeJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+      function css(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+      function unitText() { return prefs.unit === "mbs" ? "MB/s" : "Mbps"; }
+      function fmt(mbps) {
+        if (mbps == null || !isFinite(mbps)) return "—";
+        const v = prefs.unit === "mbs" ? mbps / 8 : mbps;
+        return v >= 100 ? v.toFixed(0) : v.toFixed(1);
+      }
+      function fmtDate(iso) {
+        try {
+          return new Date(iso).toLocaleString("ar-MA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+        } catch { return iso; }
+      }
+      function quality(down, ping) {
+        if (down == null) return { key: "none", label: "بانتظار النتيجة", color: "var(--muted)" };
+        if (down >= 100 && (ping ?? 20) <= 35) return { key: "excellent", label: "ممتاز", color: "var(--success)" };
+        if (down >= 40 && (ping ?? 40) <= 60) return { key: "good", label: "جيد جداً", color: "var(--primary)" };
+        if (down >= 15) return { key: "fair", label: "متوسط", color: "var(--warning)" };
+        return { key: "poor", label: "ضعيف", color: "var(--danger)" };
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+        $("theme-icon").textContent = prefs.theme === "dark" ? "☀" : "☾";
+        drawGauge();
+        drawLive();
+        if (activeTab === "stats") drawHistory();
+      }
+
+      function syncUI() {
+        $("mode-live-btn").classList.toggle("active", prefs.mode === "live");
+        $("mode-sim-btn").classList.toggle("active", prefs.mode === "sim");
+        $("unit-mbps-btn").classList.toggle("active", prefs.unit === "mbps");
+        $("unit-mbs-btn").classList.toggle("active", prefs.unit === "mbs");
+        $("gauge-unit").textContent = unitText();
+        document.querySelectorAll(".unit-label").forEach((el) => (el.textContent = unitText()));
+        $("history-count").textContent = String(history.length);
+        updateKPIs();
+        drawGauge();
+        drawLive();
+        if (activeTab === "stats") renderStats();
+        if (activeTab === "history") renderHistory();
+      }
+
+      function showBanner(msg, colorVar) {
+        $("status-text").textContent = msg;
+        $("status-dot").style.background = css(colorVar || "--warning");
+        $("status-banner").classList.remove("hidden");
+      }
+
+      function setTab(name) {
+        activeTab = name;
+        ["test", "stats", "history"].forEach((t) => {
+          $(`tab-${t}`).setAttribute("aria-selected", String(t === name));
+          $(`panel-${t}`).classList.toggle("hidden", t !== name);
+        });
+        if (name === "stats") { renderStats(); requestAnimationFrame(drawHistory); }
+        else if (name === "history") renderHistory();
+        else requestAnimationFrame(() => { drawGauge(); drawLive(); });
+      }
+
+      function fit(canvas) {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(10, Math.round(r.width));
+        const h = Math.max(10, Math.round(r.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      const TICKS = [0, 10, 25, 50, 100, 250, 500, 1000];
+      function toRatio(mbps) {
+        const v = Math.max(0, Math.min(1000, mbps));
+        for (let i = 0; i < TICKS.length - 1; i++) {
+          if (v >= TICKS[i] && v <= TICKS[i + 1]) {
+            return (i + (v - TICKS[i]) / (TICKS[i + 1] - TICKS[i])) / (TICKS.length - 1);
+          }
+        }
+        return 1;
+      }
+
+      function drawGauge() {
+        const { ctx, w, h } = fit($("gauge-canvas"));
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h * 0.68, rad = Math.min(w * 0.42, h * 0.56);
+        const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, span = a1 - a0;
+        const track = css("--border-strong");
+        const active = phase === "upload" ? css("--upload") : css("--primary");
+        const lw = Math.max(13, rad * 0.13);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, a0, a1);
+        ctx.lineWidth = lw;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = track;
+        ctx.stroke();
+
+        const ratio = toRatio(gaugeVal);
+        if (ratio > 0.002) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, a0, a0 + span * ratio);
+          ctx.lineWidth = lw;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = active;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = css("--muted");
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        TICKS.forEach((t, i) => {
+          const ang = a0 + span * (i / (TICKS.length - 1));
+          const lbl = prefs.unit === "mbs" ? (t === 0 ? "0" : t / 8 >= 10 ? Math.round(t / 8) : (t / 8).toFixed(1)) : String(t);
+          ctx.fillText(lbl, cx + Math.cos(ang) * rad * 0.74, cy + Math.sin(ang) * rad * 0.74);
+        });
+
+        const ang = a0 + span * ratio;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, Math.max(6, rad * 0.055), 0, Math.PI * 2);
+        ctx.fillStyle = css("--surface");
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = active;
+        ctx.stroke();
+
+        $("gauge-value").textContent = fmt(gaugeVal);
+      }
+
+      function stepGauge() {
+        const diff = gaugeTarget - gaugeVal;
+        if (Math.abs(diff) > 0.05) {
+          gaugeVal += diff * 0.22;
+          drawGauge();
+          rafId = requestAnimationFrame(stepGauge);
+        } else {
+          gaugeVal = gaugeTarget;
+          drawGauge();
+          rafId = null;
+        }
+      }
+      function setGauge(v) {
+        gaugeTarget = Math.max(0, v);
+        if (!rafId) rafId = requestAnimationFrame(stepGauge);
+      }
+
+      function drawLive() {
+        const { ctx, w, h } = fit($("live-canvas"));
+        ctx.clearRect(0, 0, w, h);
+        const pad = { t: 10, r: 10, b: 20, l: 40 };
+        const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        const all = [...liveSeries.download, ...liveSeries.upload];
+        const maxV = Math.max(20, Math.ceil(((all.length ? Math.max(...all) : 100) * 1.15) / 10) * 10);
+
+        ctx.strokeStyle = css("--border");
+        ctx.fillStyle = css("--muted");
+        ctx.font = "11px ui-monospace, monospace";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i <= 3; i++) {
+          const y = pad.t + (ch * i) / 3;
+          ctx.beginPath();
+          ctx.moveTo(pad.l, y);
+          ctx.lineTo(w - pad.r, y);
+          ctx.stroke();
+          const v = maxV * (1 - i / 3);
+          ctx.fillText(prefs.unit === "mbs" ? (v / 8).toFixed(v / 8 >= 10 ? 0 : 1) : v.toFixed(0), pad.l - 6, y);
+        }
+
+        const line = (arr, color) => {
+          if (arr.length < 2) return;
+          const xStep = cw / Math.max(20, arr.length - 1);
+          ctx.beginPath();
+          arr.forEach((v, i) => {
+            const x = pad.l + i * xStep;
+            const y = pad.t + ch - (v / maxV) * ch;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        };
+        line(liveSeries.download, css("--primary"));
+        line(liveSeries.upload, css("--upload"));
+
+        if (!all.length) {
+          ctx.textAlign = "center";
+          ctx.font = "12px system-ui, sans-serif";
+          ctx.fillText("المنحنى كيظهر هنا أثناء القياس", pad.l + cw / 2, pad.t + ch / 2);
+        }
+      }
+
+      function drawHistory() {
+        if (!history.length) return;
+        const { ctx, w, h } = fit($("history-canvas"));
+        ctx.clearRect(0, 0, w, h);
+        const data = [...history].reverse().slice(-20);
+        const pad = { t: 16, r: 44, b: 30, l: 46 };
+        const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        const maxS = Math.ceil((Math.max(...data.map((d) => Math.max(d.download, d.upload)), 20) * 1.15) / 10) * 10;
+        const maxP = Math.ceil((Math.max(...data.map((d) => d.ping), 20) * 1.2) / 10) * 10;
+
+        ctx.strokeStyle = css("--border");
+        ctx.font = "11px ui-monospace, monospace";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.t + (ch * i) / 4;
+          ctx.beginPath();
+          ctx.moveTo(pad.l, y);
+          ctx.lineTo(w - pad.r, y);
+          ctx.stroke();
+          ctx.fillStyle = css("--muted");
+          ctx.textAlign = "right";
+          const sv = maxS * (1 - i / 4);
+          ctx.fillText(prefs.unit === "mbs" ? (sv / 8).toFixed(0) : sv.toFixed(0), pad.l - 8, y);
+          ctx.fillStyle = css("--ping");
+          ctx.textAlign = "left";
+          ctx.fillText(Math.round(maxP * (1 - i / 4)), w - pad.r + 8, y);
+        }
+
+        const xAt = (i) => (data.length === 1 ? pad.l + cw / 2 : pad.l + (i / (data.length - 1)) * cw);
+        ctx.fillStyle = css("--muted");
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const skip = Math.max(1, Math.ceil(data.length / 6));
+        data.forEach((_, i) => { if (i % skip === 0 || i === data.length - 1) ctx.fillText(`#${i + 1}`, xAt(i), pad.t + ch + 8); });
+
+        const plot = (vals, maxV, color, dashed) => {
+          ctx.save();
+          if (dashed) ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          vals.forEach((v, i) => {
+            const x = xAt(i), y = pad.t + ch - (v / maxV) * ch;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.restore();
+          vals.forEach((v, i) => {
+            ctx.beginPath();
+            ctx.arc(xAt(i), pad.t + ch - (v / maxV) * ch, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+          });
+        };
+        plot(data.map((d) => d.download), maxS, css("--primary"), false);
+        plot(data.map((d) => d.upload), maxS, css("--upload"), false);
+        plot(data.map((d) => d.ping), maxP, css("--ping"), true);
+      }
+
+      function updateKPIs() {
+        $("kpi-down").textContent = fmt(res.download);
+        $("kpi-up").textContent = fmt(res.upload);
+        $("kpi-ping").textContent = res.ping != null ? Math.round(res.ping) : "—";
+        $("kpi-jitter").textContent = res.jitter != null ? res.jitter.toFixed(1) : "—";
+        $("kpi-down-max").textContent = res.maxDown ? `أقصى سرعة: ${fmt(res.maxDown)} ${unitText()}` : "أقصى سرعة: —";
+        $("kpi-up-max").textContent = res.maxUp ? `أقصى سرعة: ${fmt(res.maxUp)} ${unitText()}` : "أقصى سرعة: —";
+
+        const q = quality(res.download, res.ping);
+        const qb = $("quality-badge");
+        qb.textContent = q.label;
+        qb.style.color = res.download == null ? "" : q.color;
+
+        if (res.download == null) {
+          ["suit-stream", "suit-game", "suit-call", "suit-file"].forEach((id) => {
+            $(id).textContent = "—"; $(id).style.color = "var(--muted)";
+          });
+          $("suit-hint").textContent = "شغّل القياس باش تشوف التقييم";
+          return;
+        }
+        $("suit-hint").textContent = "مبني على آخر نتيجة قياس";
+        const put = (id, t, c) => { $(id).textContent = t; $(id).style.color = c; };
+        put("suit-stream", res.download >= 35 ? "سلس بزاف" : res.download >= 20 ? "مزيان" : res.download >= 8 ? "مناسب لـ HD" : "محدود",
+          res.download >= 20 ? "var(--success)" : res.download >= 8 ? "var(--warning)" : "var(--danger)");
+        put("suit-game", (res.ping ?? 999) <= 35 && (res.jitter ?? 99) <= 10 ? "ممتاز" : (res.ping ?? 999) <= 65 ? "مقبول" : "تأخير مرتفع",
+          (res.ping ?? 999) <= 35 ? "var(--success)" : (res.ping ?? 999) <= 65 ? "var(--warning)" : "var(--danger)");
+        put("suit-call", res.download >= 10 && (res.upload ?? 0) >= 5 ? "ممتاز" : res.download >= 5 ? "جيد" : "قد يتقطع",
+          res.download >= 10 && (res.upload ?? 0) >= 5 ? "var(--success)" : "var(--warning)");
+        const secs = 8000 / Math.max(0.5, res.download);
+        put("suit-file", secs < 60 ? `≈ ${Math.max(1, Math.round(secs))} ث` : `≈ ${(secs / 60).toFixed(1)} د`,
+          secs < 120 ? "var(--success)" : secs < 400 ? "var(--warning)" : "var(--danger)");
+      }
+
+      function renderStats() {
+        $("history-count").textContent = String(history.length);
+        const has = history.length > 0;
+        $("stats-empty").classList.toggle("hidden", has);
+        $("stats-content").classList.toggle("hidden", !has);
+        if (!has) return;
+
+        const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+        const downs = history.map((h) => h.download), ups = history.map((h) => h.upload), pings = history.map((h) => h.ping);
+        $("stat-avg-down").textContent = fmt(avg(downs));
+        $("stat-range-down").textContent = `الأدنى ${fmt(Math.min(...downs))} · الأقصى ${fmt(Math.max(...downs))}`;
+        $("stat-avg-up").textContent = fmt(avg(ups));
+        $("stat-range-up").textContent = `الأدنى ${fmt(Math.min(...ups))} · الأقصى ${fmt(Math.max(...ups))}`;
+        $("stat-avg-ping").textContent = Math.round(avg(pings));
+        $("stat-range-ping").textContent = `الأفضل ${Math.round(Math.min(...pings))} ms · الأسوأ ${Math.round(Math.max(...pings))} ms`;
+        $("stat-count").textContent = String(history.length);
+        const m = avg(downs);
+        const cv = m > 0 ? Math.sqrt(downs.reduce((s, v) => s + (v - m) ** 2, 0) / downs.length) / m : 1;
+        $("stat-stability").textContent = `مؤشر الاستقرار: ${Math.max(0, Math.min(100, Math.round((1 - Math.min(cv, 0.8)) * 100)))}%`;
+
+        const buckets = [
+          { key: "excellent", label: "ممتاز (≥ 100 Mbps)", color: "var(--success)", count: 0 },
+          { key: "good", label: "جيد جداً (40 – 99 Mbps)", color: "var(--primary)", count: 0 },
+          { key: "fair", label: "متوسط (15 – 39 Mbps)", color: "var(--warning)", count: 0 },
+          { key: "poor", label: "ضعيف (< 15 Mbps)", color: "var(--danger)", count: 0 },
+        ];
+        history.forEach((h) => { const b = buckets.find((x) => x.key === quality(h.download, h.ping).key); if (b) b.count++; });
+        $("dist-list").innerHTML = buckets.map((b) => {
+          const pct = Math.round((b.count / history.length) * 100);
+          return `<div class="dist-row">
+            <div class="dist-head"><span>${b.label}</span><span class="tabular" style="color:var(--muted)">${b.count} (${pct}%)</span></div>
+            <div class="dist-bar"><div class="dist-fill" style="width:${pct}%;background:${b.color}"></div></div>
+          </div>`;
+        }).join("");
+        drawHistory();
+      }
+
+      function renderHistory() {
+        $("history-count").textContent = String(history.length);
+        const has = history.length > 0;
+        $("history-empty").classList.toggle("hidden", has);
+        $("export-csv-btn").disabled = !has;
+        $("export-json-btn").disabled = !has;
+        $("clear-btn").disabled = !has;
+        $("history-tbody").innerHTML = history.map((h) => {
+          const q = quality(h.download, h.ping);
+          return `<tr>
+            <td>${fmtDate(h.timestamp)}</td>
+            <td class="mono tabular" style="font-weight:700">${fmt(h.download)} <span style="color:var(--muted)">${unitText()}</span></td>
+            <td class="mono tabular">${fmt(h.upload)} <span style="color:var(--muted)">${unitText()}</span></td>
+            <td class="mono tabular">${Math.round(h.ping)} ms</td>
+            <td class="mono tabular">${h.jitter.toFixed(1)} ms</td>
+            <td><span class="badge">${h.mode === "live" ? "حقيقي" : "محاكاة"}</span></td>
+            <td style="font-weight:700;color:${q.color}">${q.label}</td>
+            <td><button class="link-btn" data-del="${h.id}" style="color:var(--danger)" type="button">حذف</button></td>
+          </tr>`;
+        }).join("");
+      }
+
+      function setPhase(p, label) {
+        phase = p;
+        $("phase-label").textContent = label;
+        $("gauge-sub").textContent = p === "ping" ? "Ping & Jitter" : p === "download" ? "سرعة التحميل" : p === "upload" ? "سرعة الرفع" : "";
+        $("step-ping").classList.toggle("active", p === "ping");
+        $("step-down").classList.toggle("active", p === "download");
+        $("step-up").classList.toggle("active", p === "upload");
+      }
+
+      const sleep = (ms, sig) => new Promise((ok, no) => {
+        const t = setTimeout(ok, ms);
+        sig?.addEventListener("abort", () => { clearTimeout(t); no(new DOMException("Aborted", "AbortError")); }, { once: true });
+      });
+
+      async function runLive(sig) {
+        const downBase = $("down-url").value.trim() || "https://speed.cloudflare.com/__down?bytes=";
+        const upUrl = $("up-url").value.trim() || "https://speed.cloudflare.com/__up";
+
+        setPhase("ping", "جاري قياس البينغ والتذبذب...");
+        const rtts = [];
+        for (let i = 0; i < 6; i++) {
+          const t0 = performance.now();
+          const r = await fetch(`${downBase}0&t=${Date.now()}-${i}`, { cache: "no-store", signal: sig });
+          if (!r.ok) throw new Error("ping failed");
+          await r.arrayBuffer();
+          rtts.push(performance.now() - t0);
+          $("bar-ping").style.width = `${((i + 1) / 6) * 100}%`;
+        }
+        res.ping = Math.min(...rtts) * 0.4 + (rtts.reduce((a, b) => a + b, 0) / rtts.length) * 0.6;
+        res.jitter = rtts.slice(1).reduce((s, v, i) => s + Math.abs(v - rtts[i]), 0) / (rtts.length - 1);
+        updateKPIs();
+
+        setPhase("download", "جاري قياس سرعة التحميل...");
+        const d0 = performance.now(), dLimit = 6000;
+        let bytes = 0, idx = 0;
+        const sizes = [2e6, 6e6, 12e6, 18e6];
+        while (performance.now() - d0 < dLimit) {
+          const r = await fetch(`${downBase}${sizes[Math.min(idx++, sizes.length - 1)]}&t=${Date.now()}`, { cache: "no-store", signal: sig });
+          if (!r.ok) throw new Error("download failed");
+          const reader = r.body.getReader();
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            bytes += value.byteLength;
+            const sec = (performance.now() - d0) / 1000;
+            if (sec > 0.15) {
+              const mbps = (bytes * 8) / sec / 1e6;
+              res.download = mbps;
+              res.maxDown = Math.max(res.maxDown, mbps);
+              setGauge(mbps);
+              if (liveSeries.download.length < 40) { liveSeries.download.push(mbps); drawLive(); }
+              $("bar-down").style.width = `${Math.min(100, ((performance.now() - d0) / dLimit) * 100)}%`;
+              updateKPIs();
+            }
+            if (performance.now() - d0 >= dLimit) { await reader.cancel(); break; }
+          }
+        }
+        $("bar-down").style.width = "100%";
+
+        setPhase("upload", "جاري قياس سرعة الرفع...");
+        const u0 = performance.now(), uLimit = 5000, payload = new Uint8Array(1e6);
+        let uBytes = 0;
+        while (performance.now() - u0 < uLimit) {
+          const t0 = performance.now();
+          const r = await fetch(upUrl, { method: "POST", body: payload, cache: "no-store", signal: sig });
+          if (!r.ok) throw new Error("upload failed");
+          uBytes += payload.byteLength;
+          const avgM = (uBytes * 8) / Math.max(0.1, (performance.now() - u0) / 1000) / 1e6;
+          const instM = (payload.byteLength * 8) / Math.max(0.05, (performance.now() - t0) / 1000) / 1e6;
+          res.upload = avgM;
+          res.maxUp = Math.max(res.maxUp, instM, avgM);
+          setGauge(avgM);
+          liveSeries.upload.push(avgM);
+          drawLive();
+          $("bar-up").style.width = `${Math.min(100, ((performance.now() - u0) / uLimit) * 100)}%`;
+          updateKPIs();
+        }
+        $("bar-up").style.width = "100%";
+        return "live";
+      }
+
+      async function runSim(sig) {
+        const bd = 45 + Math.random() * 140, bu = bd * (0.3 + Math.random() * 0.35), bp = 12 + Math.random() * 34;
+        setPhase("ping", "محاكاة قياس البينغ...");
+        const rtts = [];
+        for (let i = 0; i < 6; i++) { await sleep(140, sig); rtts.push(bp + (Math.random() - 0.5) * 8); $("bar-ping").style.width = `${((i + 1) / 6) * 100}%`; }
+        res.ping = rtts.reduce((a, b) => a + b, 0) / rtts.length;
+        res.jitter = rtts.slice(1).reduce((s, v, i) => s + Math.abs(v - rtts[i]), 0) / (rtts.length - 1);
+        updateKPIs();
+
+        setPhase("download", "محاكاة سرعة التحميل...");
+        for (let i = 1; i <= 22; i++) {
+          await sleep(120, sig);
+          const v = Math.max(2, bd * (1 - Math.exp(-i / 4.2)) + Math.sin(i * 0.8) * 4 + (Math.random() - 0.5) * 7);
+          res.download = v; res.maxDown = Math.max(res.maxDown, v);
+          setGauge(v); liveSeries.download.push(v); drawLive();
+          $("bar-down").style.width = `${(i / 22) * 100}%`; updateKPIs();
+        }
+        res.download = liveSeries.download.slice(-6).reduce((a, b) => a + b, 0) / 6;
+
+        setPhase("upload", "محاكاة سرعة الرفع...");
+        for (let i = 1; i <= 22; i++) {
+          await sleep(110, sig);
+          const v = Math.max(1, bu * (1 - Math.exp(-i / 3.8)) + Math.cos(i * 0.9) * 3 + (Math.random() - 0.5) * 5);
+          res.upload = v; res.maxUp = Math.max(res.maxUp, v);
+          setGauge(v); liveSeries.upload.push(v); drawLive();
+          $("bar-up").style.width = `${(i / 22) * 100}%`; updateKPIs();
+        }
+        res.upload = liveSeries.upload.slice(-6).reduce((a, b) => a + b, 0) / 6;
+        return "sim";
+      }
+
+      function resetTest() {
+        res = { download: null, upload: null, maxDown: 0, maxUp: 0, ping: null, jitter: null };
+        liveSeries = { download: [], upload: [] };
+        ["bar-ping", "bar-down", "bar-up"].forEach((id) => ($(id).style.width = "0%"));
+        setGauge(0); updateKPIs(); drawLive();
+      }
+
+      async function start() {
+        if (isRunning) return;
+        isRunning = true;
+        controller = new AbortController();
+        $("status-banner").classList.add("hidden");
+        resetTest();
+        $("start-btn").disabled = true;
+        $("start-btn").textContent = "جاري القياس...";
+        $("btn-pulse").classList.remove("hidden");
+        $("stop-btn").classList.remove("hidden");
+
+        try {
+          let mode = prefs.mode;
+          if (prefs.mode === "live") {
+            try { mode = await runLive(controller.signal); }
+            catch (e) {
+              if (e.name === "AbortError") throw e;
+              showBanner("تعذر الوصول إلى خادم القياس الحقيقي (ربما بسبب الشبكة أو CORS) — تم التبديل للمحاكاة.", "--warning");
+              resetTest();
+              mode = await runSim(controller.signal);
+            }
+          } else {
+            mode = await runSim(controller.signal);
+            showBanner("نتيجة تجريبية في وضع المحاكاة. اختر «قياس حقيقي» لاختبار اتصالك الفعلي.", "--primary");
+          }
+          setPhase("done", mode === "live" ? "اكتمل القياس الحقيقي بنجاح" : "اكتملت المحاكاة بنجاح");
+          setGauge(res.download || 0);
+          updateKPIs();
+          const entry = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            timestamp: new Date().toISOString(),
+            download: Number((res.download || 0).toFixed(2)),
+            upload: Number((res.upload || 0).toFixed(2)),
+            ping: Number((res.ping || 0).toFixed(1)),
+            jitter: Number((res.jitter || 0).toFixed(1)),
+            mode,
+          };
+          history.unshift(entry);
+          if (history.length > 100) history = history.slice(0, 100);
+          writeJSON(STORE, history);
+          $("history-count").textContent = String(history.length);
+          $("last-note").textContent = `آخر قياس: ${fmtDate(entry.timestamp)}`;
+        } catch (e) {
+          setPhase("idle", e.name === "AbortError" ? "تم إيقاف القياس" : "حدث خطأ أثناء القياس");
+        } finally {
+          isRunning = false; controller = null;
+          $("start-btn").disabled = false;
+          $("start-btn").textContent = "إعادة القياس";
+          $("btn-pulse").classList.add("hidden");
+          $("stop-btn").classList.add("hidden");
+        }
+      }
+
+      function dl(content, name, mime) {
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(new Blob([content], { type: mime }));
+        a.href = url; a.download = name; a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      // Events
+      $("tab-test").onclick = () => setTab("test");
+      $("tab-stats").onclick = () => setTab("stats");
+      $("tab-history").onclick = () => setTab("history");
+      $("stats-start-btn").onclick = () => setTab("test");
+      $("banner-close").onclick = () => $("status-banner").classList.add("hidden");
+      $("mode-live-btn").onclick = () => { prefs.mode = "live"; writeJSON(PREFS, prefs); syncUI(); };
+      $("mode-sim-btn").onclick = () => { prefs.mode = "sim"; writeJSON(PREFS, prefs); syncUI(); };
+      $("unit-mbps-btn").onclick = () => { prefs.unit = "mbps"; writeJSON(PREFS, prefs); syncUI(); };
+      $("unit-mbs-btn").onclick = () => { prefs.unit = "mbs"; writeJSON(PREFS, prefs); syncUI(); };
+      $("theme-btn").onclick = () => { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; writeJSON(PREFS, prefs); applyTheme(); };
+      $("start-btn").onclick = start;
+      $("stop-btn").onclick = () => controller?.abort();
+      $("load-sample-btn").onclick = () => {
+        const now = Date.now();
+        history = [
+          [48, 92.4, 36.2, 22, 3.1],
+          [38, 118.7, 44.5, 18, 2.4],
+          [28, 34.8, 14.1, 48, 9.8],
+          [18, 76.2, 29.0, 27, 4.5],
+          [9, 132.5, 52.8, 16, 1.9],
+          [2, 64.1, 25.4, 31, 5.2],
+        ].map(([h, d, u, p, j], i) => ({
+          id: `s-${i}-${Date.now()}`,
+          timestamp: new Date(now - h * 36e5).toISOString(),
+          download: d, upload: u, ping: p, jitter: j, mode: "sim",
+        })).reverse();
+        writeJSON(STORE, history);
+        renderStats(); renderHistory();
+      };
+      $("export-csv-btn").onclick = () => {
+        const csv = "timestamp,download_mbps,upload_mbps,ping_ms,jitter_ms,mode\n" +
+          history.map((h) => `${h.timestamp},${h.download},${h.upload},${h.ping},${h.jitter},${h.mode}`).join("\n");
+        dl(csv, "speed-history.csv", "text/csv;charset=utf-8");
+      };
+      $("export-json-btn").onclick = () => dl(JSON.stringify(history, null, 2), "speed-history.json", "application/json");
+      $("clear-btn").onclick = () => { $("clear-btn").classList.add("hidden"); $("confirm-box").classList.remove("hidden"); };
+      $("confirm-no").onclick = () => { $("confirm-box").classList.add("hidden"); $("clear-btn").classList.remove("hidden"); };
+      $("confirm-yes").onclick = () => {
+        history = []; writeJSON(STORE, history);
+        $("confirm-box").classList.add("hidden"); $("clear-btn").classList.remove("hidden");
+        renderHistory(); renderStats();
+      };
+      $("history-tbody").onclick = (e) => {
+        const id = e.target.getAttribute("data-del");
+        if (!id) return;
+        history = history.filter((x) => x.id !== id);
+        writeJSON(STORE, history); renderHistory(); renderStats();
+      };
+      window.addEventListener("resize", () => { drawGauge(); drawLive(); if (activeTab === "stats") drawHistory(); });
+
+      applyTheme();
+      syncUI();
+      if (history.length) $("last-note").textContent = `آخر قياس: ${fmtDate(history[0].timestamp)}`;
+    })();
+  </script>
+</body>
+</html>
