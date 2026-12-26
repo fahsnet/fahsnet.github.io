@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bn9636220-wq.github.io/internet-speed-test/sitemap.xml
+Sitemap: https://fahsnet.github.io/sitemap.xml
